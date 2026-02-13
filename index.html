@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrafficFlow AI Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>TrafficFlow AI</h1>
+        <p>v2.1.0</p>
+      </div>
+
+      <nav class="menu" id="menuNav">
+        <button class="menu-item active" data-view="dashboardView">Dashboard</button>
+        <button class="menu-item" data-view="analyticsView">Analytics</button>
+        <button class="menu-item" data-view="signalsView">Signals</button>
+        <button class="menu-item" data-view="predictionsView">Predictions</button>
+      </nav>
+
+      <div class="system-status">
+        <p>SYSTEM STATUS</p>
+        <span class="status-dot"></span>
+        <span>All Systems Online</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <p class="eyebrow">REAL-TIME MONITORING</p>
+        <p id="currentTime"></p>
+      </header>
+
+      <section id="dashboardView" class="view active">
+        <section class="hero">
+          <h2>Dashboard</h2>
+          <p>Real-time traffic signal coordination and monitoring</p>
+        </section>
+
+        <section class="kpis" id="kpiGrid"></section>
+
+        <section class="map-alert-row">
+          <article class="panel">
+            <h3 class="panel-title">Live Traffic Map</h3>
+            <p id="mapMessage" class="helper">Loading Google Maps for Delhi live landmarks...</p>
+            <div id="googleMap"></div>
+          </article>
+
+          <article class="panel alerts-panel">
+            <h3 class="panel-title">Active Alerts</h3>
+            <p class="helper"><span id="unresolvedCount">0</span> unresolved</p>
+            <div id="alertsList"></div>
+          </article>
+        </section>
+      </section>
+
+      <section id="analyticsView" class="view">
+        <section class="hero">
+          <h2>Analytics</h2>
+          <p>Traffic patterns and system performance metrics</p>
+        </section>
+
+        <section class="kpis" id="analyticsKpis"></section>
+
+        <section class="charts-grid">
+          <article class="panel">
+            <h3 class="panel-title">Vehicle Count (24h)</h3>
+            <canvas id="vehicleChart" width="900" height="260"></canvas>
+          </article>
+          <article class="panel">
+            <h3 class="panel-title">Average Speed (24h)</h3>
+            <canvas id="speedChart" width="900" height="260"></canvas>
+          </article>
+        </section>
+
+        <article class="panel">
+          <h3 class="panel-title">Congestion Level (24h)</h3>
+          <canvas id="congestionChart" width="900" height="240"></canvas>
+        </article>
+      </section>
+
+      <section id="signalsView" class="view">
+        <section class="hero">
+          <h2>Signal Management</h2>
+          <p>Monitor and control all traffic signals</p>
+        </section>
+
+        <section class="kpis" id="signalKpis"></section>
+        <div class="filter-row">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="good">Healthy</button>
+          <button class="chip" data-filter="warn">Warning</button>
+          <button class="chip" data-filter="risk">Critical</button>
+        </div>
+        <div class="signals-grid" id="signalsGrid"></div>
+      </section>
+
+      <section id="predictionsView" class="view">
+        <section class="hero">
+          <h2>AI Predictions</h2>
+          <p>AI-powered insights and recommendations</p>
+        </section>
+
+        <section class="kpis" id="predictionKpis"></section>
+        <div id="predictionList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

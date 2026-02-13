@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrafficFlow AI - Java Full Stack</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <h1>TrafficFlow AI</h1>
+      <p>Java Full Stack</p>
+      <nav id="menuNav">
+        <button class="menu-item active" data-view="dashboardView">Dashboard</button>
+        <button class="menu-item" data-view="analyticsView">Analytics</button>
+        <button class="menu-item" data-view="signalsView">Signals</button>
+        <button class="menu-item" data-view="predictionsView">Predictions</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header>
+        <p>REAL-TIME MONITORING</p>
+        <h2 id="currentTime"></h2>
+      </header>
+
+      <section id="dashboardView" class="view active">
+        <div class="kpis" id="dashboardKpis"></div>
+        <div class="layout2">
+          <article class="card">
+            <h3>Live Traffic Map</h3>
+            <p id="mapMessage">Loading map...</p>
+            <div id="googleMap"></div>
+          </article>
+          <article class="card">
+            <h3>Active Alerts</h3>
+            <div id="alertsList"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="analyticsView" class="view">
+        <div class="kpis" id="analyticsKpis"></div>
+        <article class="card">
+          <h3>Vehicle Count (24h) - Bar Graph with Values</h3>
+          <canvas id="vehicleChart" width="1200" height="280"></canvas>
+        </article>
+        <article class="card">
+          <h3>Average Speed (24h) - Bar Graph with Values</h3>
+          <canvas id="speedChart" width="1200" height="280"></canvas>
+        </article>
+        <article class="card">
+          <h3>Congestion Level (24h) - Bar Graph with Values</h3>
+          <canvas id="congestionChart" width="1200" height="280"></canvas>
+        </article>
+      </section>
+
+      <section id="signalsView" class="view">
+        <div class="kpis" id="signalKpis"></div>
+        <div class="signals-grid" id="signalsGrid"></div>
+      </section>
+
+      <section id="predictionsView" class="view">
+        <div class="kpis" id="predictionKpis"></div>
+        <div id="predictionList"></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

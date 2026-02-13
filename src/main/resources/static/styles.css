@@ -1,0 +1,37 @@
+body { margin: 0; font-family: Inter, Arial, sans-serif; background: #0b1020; color: #eaf1ff; }
+.app-shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.sidebar { background: #101936; border-right: 1px solid #243456; padding: 1rem; }
+.sidebar h1 { margin: 0; }
+.sidebar p { margin: 0.2rem 0 1rem; color: #99a9c7; }
+.menu-item { width: 100%; margin-bottom: 0.5rem; padding: 0.6rem; border-radius: 8px; background: transparent; color: #bed0f1; border: 1px solid transparent; cursor: pointer; text-align:left; }
+.menu-item.active { background: #1f3b74; border-color: #4369b0; }
+.main { padding: 1rem; }
+header p { margin: 0; color: #95a5c3; font-size: 0.8rem; }
+header h2 { margin: 0.2rem 0 1rem; font-size: 1.1rem; }
+
+.view { display: none; }
+.view.active { display: block; }
+.kpis { display: grid; grid-template-columns: repeat(4,minmax(120px,1fr)); gap: 0.7rem; margin-bottom: 0.8rem; }
+.kpi { background: #121b31; border: 1px solid #293a5a; border-radius: 10px; padding: 0.7rem; }
+.kpi .label { color: #8ea2c8; font-size: 0.78rem; }
+.kpi .value { margin-top: 0.3rem; font-size: 1.6rem; font-weight: 700; }
+.layout2 { display: grid; grid-template-columns: 2fr 1fr; gap: 0.8rem; }
+.card { background: #121b31; border: 1px solid #293a5a; border-radius: 10px; padding: 0.8rem; margin-bottom: 0.8rem; }
+.card h3 { margin: 0 0 0.5rem; }
+#googleMap { width: 100%; min-height: 420px; border-radius: 8px; border:1px solid #2e446e; }
+
+.alert-item { border-radius: 8px; padding: 0.6rem; margin-bottom: 0.5rem; border: 1px solid #5f4f24; background: #2d2612; }
+.alert-item.critical { border-color: #6d3434; background: #2f1818; }
+
+.signals-grid { display: grid; grid-template-columns: repeat(3,minmax(220px,1fr)); gap: 0.7rem; }
+.signal-card { background:#141f37; border:1px solid #2c4068; border-radius:10px; padding:0.7rem; }
+.badge { font-size: 0.72rem; padding: 0.14rem 0.45rem; border-radius: 999px; }
+.badge.HEALTHY { background:#1d4637; color:#8bf0c9; }
+.badge.WARNING { background:#4a3918; color:#ffd38d; }
+.badge.CRITICAL { background:#4a1f1f; color:#ffb3b3; }
+
+.prediction-item { background:#151f36; border:1px solid #31466f; border-radius:10px; padding:0.7rem; margin-bottom:0.6rem; }
+canvas { width: 100%; background:#0d1527; border:1px solid #2a3c5f; border-radius:8px; }
+
+@media (max-width: 1100px) { .layout2 { grid-template-columns: 1fr; } .signals-grid { grid-template-columns: repeat(2,minmax(220px,1fr)); }}
+@media (max-width: 900px) { .app-shell { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2,minmax(120px,1fr)); } .signals-grid { grid-template-columns: 1fr; } }

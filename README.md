@@ -1,16 +1,31 @@
-## Hi there 👋
+## TrafficFlow AI (Java Full Stack)
 
-<!--
-**JR-Jayesh/JR-Jayesh** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+This is a **fully dynamic Java full-stack traffic dashboard**:
+- **Backend:** Spring Boot REST API (Java 17)
+- **Frontend:** HTML/CSS/JavaScript served by Spring Boot
+- **Data flow:** Frontend fetches live records from backend endpoints on a timer
 
-Here are some ideas to get you started:
+## Features delivered
+- Working slide navigation: Dashboard, Analytics, Signals, Predictions.
+- Analytics graphs switched to **bar charts**.
+- **Record values shown on bars** for each data point.
+- Dynamic backend endpoints:
+  - `GET /api/summary`
+  - `GET /api/signals`
+  - `GET /api/timeseries`
+  - `GET /api/predictions`
+- Google Map markers update from backend signal records.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Run
+```bash
+mvn spring-boot:run
+```
+Then open:
+```text
+http://localhost:8080
+```
+
+## Test
+```bash
+mvn test
+```
